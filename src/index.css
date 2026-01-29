@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Healthcare-friendly color palette */
+    --background: 195 30% 98%;
+    --foreground: 200 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    /* Primary - Calming Teal */
+    --primary: 172 66% 32%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 172 66% 92%;
+    --primary-glow: 172 66% 45%;
+
+    /* Secondary - Soft Blue */
+    --secondary: 199 89% 95%;
+    --secondary-foreground: 199 89% 25%;
+
+    /* Accent - Warm Coral */
+    --accent: 12 76% 61%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 12 76% 95%;
+
+    /* Success - Health Green */
+    --success: 152 69% 40%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 152 69% 94%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 92% 94%;
+
+    /* Muted */
+    --muted: 200 20% 96%;
+    --muted-foreground: 200 15% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 90%;
+    --input: 200 20% 90%;
+    --ring: 172 66% 32%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(172, 66%, 32%) 0%, hsl(180, 60%, 40%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(195, 30%, 98%) 0%, hsl(195, 40%, 95%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(195, 30%, 99%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(12, 76%, 61%) 0%, hsl(20, 85%, 65%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(152, 69%, 40%) 0%, hsl(160, 65%, 45%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(200 20% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(200 20% 15% / 0.07), 0 2px 4px -2px hsl(200 20% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(200 20% 15% / 0.08), 0 4px 6px -4px hsl(200 20% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(200 20% 15% / 0.1), 0 8px 10px -6px hsl(200 20% 15% / 0.05);
+    --shadow-card: 0 4px 20px -2px hsl(172 66% 32% / 0.08);
+    --shadow-glow: 0 0 40px hsl(172 66% 32% / 0.15);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 200 25% 25%;
+    --sidebar-primary: 172 66% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 195 30% 95%;
+    --sidebar-accent-foreground: 200 25% 25%;
+    --sidebar-border: 200 20% 90%;
+    --sidebar-ring: 172 66% 32%;
+  }
+
+  .dark {
+    --background: 200 25% 8%;
+    --foreground: 195 30% 95%;
+
+    --card: 200 25% 12%;
+    --card-foreground: 195 30% 95%;
+
+    --popover: 200 25% 12%;
+    --popover-foreground: 195 30% 95%;
+
+    --primary: 172 66% 45%;
+    --primary-foreground: 200 25% 8%;
+    --primary-light: 172 66% 15%;
+
+    --secondary: 200 25% 18%;
+    --secondary-foreground: 195 30% 90%;
+
+    --accent: 12 76% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 69% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 200 25% 8%;
+
+    --muted: 200 20% 18%;
+    --muted-foreground: 200 15% 60%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 172 66% 45%;
+
+    --sidebar-background: 200 25% 10%;
+    --sidebar-foreground: 195 30% 90%;
+    --sidebar-primary: 172 66% 45%;
+    --sidebar-primary-foreground: 200 25% 8%;
+    --sidebar-accent: 200 25% 15%;
+    --sidebar-accent-foreground: 195 30% 90%;
+    --sidebar-border: 200 20% 18%;
+    --sidebar-ring: 172 66% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background-image: var(--gradient-card);
+  }
+
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+
+  .bg-gradient-success {
+    background-image: var(--gradient-success);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-lg border border-border/50;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+
+  .touch-action-pan-y {
+    touch-action: pan-y;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Mobile optimization */
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* Safe area for mobile */
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
+}
+
+.safe-area-inset-top {
+  padding-top: env(safe-area-inset-top, 0);
+}

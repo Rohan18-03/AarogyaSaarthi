@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Teal rounded square background -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#20a382"/>
+  
+  <!-- White heart with infinity symbol -->
+  <g transform="translate(32, 32)">
+    <!-- Heart shape -->
+    <path d="M0 -8c-3.5-3.5-9-3.5-12-0.5c-3 3-3 7.5 0 10.5L0 12c12-12 12-12 12-12c3-3 3-7.5 0-10.5c-3-3-8.5-3-12 0.5Z" fill="white" opacity="0.9"/>
+    
+    <!-- Infinity loop overlay -->
+    <path d="M-8,-2 Q-5,-5 0,-2 Q5,-5 8,-2 Q5,1 0,2 Q-5,1 -8,-2" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
